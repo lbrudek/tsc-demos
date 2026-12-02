@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motor City Plumbing & Electric Sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#14305e;--primary2:#27508f;--accent:#d63a2c;--accent-ink:#fff;
+  --bg:#f6f9fd;--card:#fff;--ink:#14243d;--muted:#566581;--line:#e1e8f3;--tint:#e8f1fc;
+  --hero1:#e3eefb;--hero2:#fdfeff;--l1:#d3e1f3;--l2:#a9c0e0;--l3:#6c8cbc;--glow:#f6c445;--sun:#ffe9a8;
+  --display:"Manrope","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --shadow:0 1px 2px rgba(20,36,61,.06),0 8px 24px rgba(20,36,61,.07);
+  color-scheme:light;
+}
+body[data-skin="teal"]{--primary:#0d4a50;--primary2:#1b7a80;--accent:#f0b429;--accent-ink:#1a1400;--bg:#f5faf9;--ink:#10272a;--muted:#4f6a6c;--line:#dcebe9;--tint:#e0f3f0;--hero1:#dcf1ee;--hero2:#fdfffe;--l1:#c4e5e0;--l2:#8fcbc4;--l3:#4c9a95;--glow:#ffd36b;--sun:#fff0b8}
+body[data-skin="steel"]{--primary:#2b3138;--primary2:#4a535d;--accent:#f26b1d;--accent-ink:#1d0d00;--bg:#faf8f5;--ink:#22262b;--muted:#646a70;--line:#ece6df;--tint:#f4ece4;--hero1:#fbeadb;--hero2:#fffdfb;--l1:#eadccf;--l2:#cdb8a5;--l3:#8f7c6b;--glow:#ffb067;--sun:#ffe0bd}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.015em;color:var(--primary)}
+h1{font-size:clamp(2.3rem,5.4vw,3.8rem)}h2{font-size:clamp(1.7rem,3.4vw,2.35rem)}h3{font-size:1.2rem;letter-spacing:-.01em}
+p{margin:0 0 .8em}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--primary2);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.demo{background:#fff;border-bottom:1px solid var(--line);color:var(--ink);font-size:14px}
+.demo .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-top:9px;padding-bottom:9px}
+.demo b{color:var(--primary)}
+.demo .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.demo .lbl{color:var(--muted);margin-right:2px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:5px 12px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tierinfo{width:100%;color:var(--muted);font-size:14px}
+header.site{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--primary);line-height:1.05}
+.logo svg{width:42px;height:42px}
+.logo small{display:block;font-size:.66rem;letter-spacing:.16em;color:var(--muted);font-weight:700}
+nav.main{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto}
+nav.main a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:600;color:var(--ink);font-size:16px}
+nav.main a[aria-current="page"]{background:var(--tint);color:var(--primary)}
+nav.main a:hover:not([aria-current="page"]){background:var(--bg)}
+.hdr-cta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.phone{font-family:var(--display);font-size:1.12rem;font-weight:800;color:var(--primary);text-decoration:none;white-space:nowrap}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:12px 24px;border-radius:999px;text-decoration:none;font-size:17px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.btn:hover{filter:brightness(1.05)}
+.btn.alt{background:#fff;border:2px solid var(--primary);color:var(--primary);box-shadow:none;padding:10px 22px}
+.btn.light{background:#fff;color:var(--primary)}
+.btn.sm{padding:8px 16px;font-size:15px}
+.hero{background:linear-gradient(180deg,var(--hero1) 0%,var(--hero2) 100%);position:relative;overflow:hidden}
+.hero .wrap{padding-top:58px;padding-bottom:210px;position:relative;z-index:2}
+.eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--primary);font-weight:700;font-size:14px;padding:5px 14px;border-radius:999px;margin-bottom:16px}
+.hero p.lead{max-width:540px;font-size:1.2rem;color:var(--muted);margin:16px 0 24px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.rating{display:inline-flex;gap:8px;align-items:center;margin-top:22px;background:#fff;border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:15px;box-shadow:var(--shadow)}
+.stars{color:#e8a600;letter-spacing:2px}
+.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:230px;z-index:1;display:block}
+.page-hero{background:linear-gradient(180deg,var(--hero1),var(--hero2));border-bottom:1px solid var(--line)}
+.page-hero .wrap{padding-top:40px;padding-bottom:36px}
+.page-hero p{color:var(--muted);max-width:620px;margin:10px 0 0;font-size:1.1rem}
+.emerg{background:var(--primary);color:#fff}
+.emerg .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+.emerg b{font-family:var(--display);font-size:1.25rem}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.badge{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;box-shadow:var(--shadow);font-weight:700;color:var(--primary);font-size:15px}
+.badge svg{width:34px;height:34px;display:block;margin:0 auto 6px;fill:none;stroke:var(--primary2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.badge small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+section.band{padding:54px 0}
+section.band.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sh{margin-bottom:24px}.sh p{color:var(--muted);max-width:640px;margin-top:8px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);display:block}
+a.card{transition:transform .15s ease,box-shadow .15s ease}
+a.card:hover{transform:translateY(-2px)}
+.card h3{margin-bottom:6px}
+.card p{color:var(--muted);margin-bottom:.4em}
+.ico{width:52px;height:52px;border-radius:16px;background:var(--tint);display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:28px;height:28px;fill:none;stroke:var(--primary2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.price{font-family:var(--display);font-size:1.8rem;font-weight:800;color:var(--primary)}
+.price small{font-size:1rem;color:var(--muted);font-family:var(--body);font-weight:400}
+ul.ticks{list-style:none;padding:0;margin:10px 0 0}
+ul.ticks li{padding-left:26px;position:relative;margin:6px 0;color:var(--ink)}
+ul.ticks li:before{content:"";position:absolute;left:3px;top:.52em;width:11px;height:6px;border-left:3px solid var(--primary2);border-bottom:3px solid var(--primary2);transform:rotate(-45deg)}
+.pill{display:inline-block;background:var(--tint);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--primary);font-weight:600}
+.ctaband{background:linear-gradient(120deg,var(--primary),var(--primary2));color:#fff;border-radius:24px;padding:32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.ctaband h2{color:#fff}
+.ctaband p{margin:6px 0 0;opacity:.92}
+.review .stars{font-size:19px}
+.review .who{font-weight:700;color:var(--ink);margin-top:10px}
+.review .tag{margin-left:6px}
+.gate{position:relative}
+body[data-tier="1"] .gate[data-min="2"],body[data-tier="1"] .gate[data-min="3"],body[data-tier="2"] .gate[data-min="3"]{pointer-events:none;user-select:none}
+body[data-tier="1"] .gate[data-min="2"]>*,body[data-tier="1"] .gate[data-min="3"]>*,body[data-tier="2"] .gate[data-min="3"]>*{opacity:.4;filter:grayscale(1) blur(.3px)}
+body[data-tier="1"] .gate[data-min="2"]:after,body[data-tier="1"] .gate[data-min="3"]:after,body[data-tier="2"] .gate[data-min="3"]:after{
+  content:attr(data-badge);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--primary);color:#fff;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px rgba(20,36,61,.25)}
+body[data-tier="1"] nav.main a[data-min],body[data-tier="2"] nav.main a[data-min="3"]{display:none}
+.newbadge{display:none}
+body[data-tier="2"] .gate[data-min="2"] .newbadge,body[data-tier="3"] .gate[data-min="2"] .newbadge,body[data-tier="3"] .gate[data-min="3"] .newbadge{display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:middle;font-family:var(--body)}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:15px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #c9d3e3;border-radius:12px;background:#fff}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.slot{border:1px solid #c9d3e3;background:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:600}
+.slot[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+.slot[disabled]{opacity:.4;cursor:default;text-decoration:line-through}
+.note{font-size:14px;color:var(--muted)}
+.ok{background:#e9f7ee;border:1px solid #b7e1c4;color:#16502b;padding:14px;border-radius:14px;margin-top:14px}
+.sms{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:22px;padding:16px;max-width:380px}
+.sms .b{padding:10px 14px;border-radius:18px;margin:7px 0;max-width:86%;font-size:15px;line-height:1.4}
+.sms .in{background:#eef1f6;border-bottom-left-radius:5px}
+.sms .out{background:var(--primary2);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+.sms .t{font-size:12px;color:var(--muted);text-align:center}
+footer{background:#fff;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer .wrap{padding-top:36px;padding-bottom:36px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+footer h3{color:var(--primary);font-size:1.05rem;margin-bottom:8px}
+footer a{color:var(--primary2)}
+#modal{position:fixed;inset:0;background:rgba(20,36,61,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#modal.open{display:flex}
+#modal .box{background:#fff;color:var(--ink);border-radius:22px;max-width:460px;width:100%;padding:26px;max-height:92vh;overflow:auto}
+#modal .x{float:right;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--muted)}
+.page{display:none}.page.on{display:block}
+@media (max-width:640px){nav.main{margin-left:0;width:100%}.hero .wrap{padding-bottom:170px}.sky{height:190px}}
+.mapcard{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:var(--tint)}.mapcard svg{display:block;width:100%;height:auto}.maplabel{padding:10px 16px;font-size:14px;color:var(--muted);background:#fff;border-top:1px solid var(--line)}
+#mayaBtn{position:fixed;right:16px;bottom:16px;z-index:45;display:inline-flex;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(20,36,61,.25)}
+#maya{position:fixed;right:16px;bottom:78px;z-index:46;width:min(380px,calc(100vw - 32px));height:min(520px,calc(100vh - 120px));background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px rgba(20,36,61,.28);display:none;flex-direction:column;overflow:hidden}
+#maya.open{display:flex}
+#maya .hd{background:var(--primary);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+#maya .hd b{font-family:var(--display)}#maya .hd small{display:block;opacity:.85;font-size:12.5px}
+#maya .hd button{margin-left:auto;border:0;background:none;color:#fff;font-size:28px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+#mlog{flex:1;overflow-y:auto;padding:12px;background:var(--bg)}
+#mlog .mb{padding:9px 13px;border-radius:17px;margin:6px 0;max-width:88%;font-size:15px;line-height:1.4}
+#mlog .mi{background:#eef1f6;border-bottom-left-radius:5px}#mlog .mo{background:var(--primary2);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+#mq{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px;background:var(--bg)}
+#mform{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}#mform input{flex:1}
+</style>
+</head>
+<body data-skin="navy" data-tier="1">
+
+<div class="demo"><div class="wrap">
+  <div><b>Sample site</b> by Technology Services Corporation. Motor City Plumbing &amp; Electric is a made-up business. A real site uses the owner's own photos and videos. Nothing here books, sends or charges anything real.</div>
+  <div class="grp" role="group" aria-label="Plan shown"><span class="lbl">Plan:</span>
+    <button class="chip" data-tier-btn="1" aria-pressed="true">Get Found</button>
+    <button class="chip" data-tier-btn="2" aria-pressed="false">Get Customers</button>
+    <button class="chip" data-tier-btn="3" aria-pressed="false">Grow on Autopilot</button></div>
+  <div class="grp" role="group" aria-label="Color scheme"><span class="lbl">Colors:</span>
+    <button class="chip" data-skin-btn="navy" aria-pressed="true">Navy &amp; Red</button>
+    <button class="chip" data-skin-btn="teal" aria-pressed="false">Lake Teal &amp; Gold</button>
+    <button class="chip" data-skin-btn="steel" aria-pressed="false">Steel &amp; Orange</button></div>
+  <div class="tierinfo" id="tierinfo"></div>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <a class="logo" href="#home" data-go="home" aria-label="Motor City Plumbing and Electric home">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="var(--primary)"/><path d="M10 36V22a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v14zM19 36V13a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v23zM29 36V19a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v17z" fill="#fff"/><rect x="8" y="37" width="32" height="3" rx="1.5" fill="var(--accent)"/></svg>
+    <span>Motor City<small>PLUMBING &amp; ELECTRIC</small></span></a>
+  <nav class="main" aria-label="Main">
+    <a href="#home" data-go="home">Home</a>
+    <a href="#plumbing" data-go="plumbing">Plumbing</a>
+    <a href="#electrical" data-go="electrical">Electrical</a>
+    <a href="#about" data-go="about">About</a>
+    <a href="#service-area" data-go="service-area">Service Area</a>
+    <a href="#reviews" data-go="reviews">Reviews</a>
+    <a href="#contact" data-go="contact">Contact &amp; Schedule</a>
+    <a href="#shop" data-go="shop" data-min="2">Shop</a>
+    <a href="#club" data-go="club" data-min="3">Care Club</a>
+  </nav>
+  <div class="hdr-cta"><a class="phone" href="#contact" data-go="contact">313-555-0142</a>
+    <button class="btn alt sm" data-open-checkup>Free Check-up</button><a class="btn sm" href="#contact" data-go="contact">Book Online</a></div>
+</div></header>
+
+<main>
+<div class="page on" id="p-home">
+  <section class="hero"><div class="wrap">
+    <span class="eyebrow">Licensed plumbers and electricians · Metro Detroit</span>
+    <h1>Plumbing and electrical.<br>Done right. Detroit tough.</h1>
+    <p class="lead">One call gets a licensed plumber or electrician to your door. Clear pricing before we start, and we clean up when we finish.</p>
+    <div class="row"><a class="btn" href="#contact" data-go="contact">Book a Visit</a><a class="btn alt" href="#contact" data-go="contact">Call 313-555-0142</a></div>
+    <div class="rating"><span class="stars">★★★★★</span><span><b>4.9</b> from 312 sample reviews</span></div>
+  </div><svg class="sky" id="sky" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></section>
+
+  <div class="emerg"><div class="wrap"><div><b>Burst pipe or no power?</b> Emergency crews answer 24 hours a day.</div><a class="btn" href="#contact" data-go="contact">Get help now</a></div></div>
+
+  <section class="band"><div class="wrap"><div class="badges">
+    <div class="badge"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Licensed<small>Master plumber and electrician</small></div>
+    <div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Same-day visits<small>Call before noon</small></div>
+    <div class="badge"><svg viewBox="0 0 24 24"><path d="M12 3l2.700 5.500 6 .9-4.400 4.200 1 6-5.300-2.800L6.700 19.600l1-6L3.300 9.400l6-.9z"/></svg>5-star service<small>Sample rating</small></div>
+    <div class="badge"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>Fully insured<small>Your home is protected</small></div>
+  </div></div></section>
+
+  <section class="band alt"><div class="wrap">
+    <div class="sh"><h2>What we fix</h2><p>Most calls fall into one of these six jobs.</p></div>
+    <div class="grid g3">
+      <a class="card" href="#plumbing" data-go="plumbing" style="text-decoration:none"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c3 4.2 5.5 7 5.5 10.2A5.5 5.5 0 0 1 12 18.7a5.5 5.5 0 0 1-5.5-5.5C6.5 10 9 7.200 12 3z"/></svg></div><h3>Leaks and Repairs</h3><p>Faucets, pipes, toilets and fixtures.</p></a>
+      <a class="card" href="#plumbing" data-go="plumbing" style="text-decoration:none"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 8h6M9 12h6M12 20v2"/></svg></div><h3>Water Heaters</h3><p>Repair, replace and flush.</p></a>
+      <a class="card" href="#plumbing" data-go="plumbing" style="text-decoration:none"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M7 7v3a5 5 0 0 0 10 0V7M12 15v6"/></svg></div><h3>Drain Cleaning</h3><p>Clogged sinks, tubs and main lines.</p></a>
+      <a class="card" href="#electrical" data-go="electrical" style="text-decoration:none"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg></div><h3>Panels and Wiring</h3><p>Panel upgrades, new circuits, rewiring.</p></a>
+      <a class="card" href="#electrical" data-go="electrical" style="text-decoration:none"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3v6M15 3v6M7 9h10v3a5 5 0 0 1-10 0zM12 17v4"/></svg></div><h3>Outlets and Lighting</h3><p>Outlets, switches, fixtures, fans.</p></a>
+      <a class="card" href="#electrical" data-go="electrical" style="text-decoration:none"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6z"/></svg></div><h3>Safety Inspections</h3><p>Smoke alarms, GFCI, surge protection.</p></a>
+    </div></div></section>
+
+  <section class="band alt gate" data-min="2" data-badge="Added in Get Customers"><div class="wrap">
+    <div class="sh"><h2>This month's coupons <span class="newbadge">New in this plan</span></h2><p>Coupons bring in first-time callers and give happy customers something to pass on.</p></div>
+    <div class="grid g3">
+      <div class="card"><div class="price">$49 off</div><p>Any drain cleaning over $199</p><button class="btn sm" data-coupon="DRAIN49">Get this coupon</button></div>
+      <div class="card"><div class="price">Free</div><p>Whole-home electrical safety check with any repair</p><button class="btn sm" data-coupon="SAFE-FREE">Get this coupon</button></div>
+      <div class="card"><div class="price">$25 off</div><p>Water heater flush, first visit</p><button class="btn sm" data-coupon="FLUSH25">Get this coupon</button></div>
+    </div></div></section>
+
+  <section class="band gate" data-min="2" data-badge="Added in Get Customers"><div class="wrap"><div class="grid g2" style="align-items:center">
+    <div><h2>Missed a call? We text back in seconds. <span class="newbadge">New in this plan</span></h2>
+      <p style="color:var(--muted);margin-top:10px">When the crew is under a sink, the caller gets a friendly text and you get the job details on your phone. This is The Service Crew.</p></div>
+    <div class="sms" role="img" aria-label="Sample text conversation">
+      <div class="t">Missed call, 2:14 PM</div>
+      <div class="b out">Hi, this is Motor City Plumbing &amp; Electric. Sorry we missed you. What can we help with?</div>
+      <div class="b in">Kitchen sink is backing up</div>
+      <div class="b out">Got it. What's the address, and is water spreading right now?</div>
+      <div class="b in">Dearborn, and no, just slow</div>
+      <div class="t">Job details sent to the owner</div></div>
+  </div></div></section>
+
+  <section class="band alt"><div class="wrap">
+    <div class="sh"><h2>Why customers call us back</h2></div>
+    <div class="grid g4">
+      <div class="card"><h3>Upfront pricing</h3><p>You approve the price before work begins.</p></div>
+      <div class="card"><h3>Licensed and insured</h3><p>Licensed master plumber and master electrician.</p></div>
+      <div class="card"><h3>Same-day visits</h3><p>Call before noon for a same-day visit in most areas.</p></div>
+      <div class="card"><h3>Local crew</h3><p>Detroit-area technicians, not a call center.</p></div>
+    </div></div></section>
+
+  <section class="band"><div class="wrap"><div class="ctaband"><div><h2>Not sure how your business shows up online?</h2><p>Run the free TSC Business Check-up. It takes about two minutes.</p></div><button class="btn light" data-open-checkup>Start my free check-up</button></div></div></section>
+</div>
+
+<div class="page" id="p-plumbing"><div class="page-hero"><div class="wrap"><h1>Plumbing</h1><p>From a dripping faucet to a failed water heater, one licensed crew handles it.</p></div></div>
+  <section class="band"><div class="wrap"><div class="grid g3">
+    <div class="card"><h3>Leaks and repairs</h3><p>Faucets, supply lines, toilets, sump pumps.</p><ul class="ticks"><li>Diagnosis before any work</li><li>Parts warranty</li></ul></div>
+    <div class="card"><h3>Water heaters</h3><p>Tank and tankless repair, replacement and flushing.</p><ul class="ticks"><li>Same-day replacement</li><li>Old unit hauled away</li></ul></div>
+    <div class="card"><h3>Drain cleaning</h3><p>Sinks, tubs, floor drains and main sewer lines.</p><ul class="ticks"><li>Camera inspection available</li><li>Clear price quoted first</li></ul></div>
+  </div><p style="margin-top:22px"><a class="btn" href="#contact" data-go="contact">Book a plumbing visit</a></p></div></section></div>
+
+<div class="page" id="p-electrical"><div class="page-hero"><div class="wrap"><h1>Electrical</h1><p>Safe, code-compliant work for homes and small businesses.</p></div></div>
+  <section class="band"><div class="wrap"><div class="grid g3">
+    <div class="card"><h3>Panels and service</h3><p>Panel upgrades, breaker replacement, EV charger circuits.</p><ul class="ticks"><li>Permits handled for you</li><li>Inspection scheduled</li></ul></div>
+    <div class="card"><h3>Outlets and lighting</h3><p>New outlets, GFCI, recessed lights, ceiling fans.</p><ul class="ticks"><li>Clean, tidy installs</li><li>Dimmer and smart switch options</li></ul></div>
+    <div class="card"><h3>Safety checks</h3><p>Smoke and CO alarms, surge protection, aging wiring.</p><ul class="ticks"><li>Written findings</li><li>No pressure to repair</li></ul></div>
+  </div><p style="margin-top:22px"><a class="btn" href="#contact" data-go="contact">Book an electrical visit</a></p></div></section></div>
+
+<div class="page" id="p-about"><div class="page-hero"><div class="wrap"><h1>About Motor City</h1><p>A two-trade local company built around one idea: the same crew, one call, no runaround.</p></div></div>
+  <section class="band"><div class="wrap"><div class="grid g2">
+    <div class="card"><h3>Our story</h3><p>This is sample text. On a real site this page tells how the owner started the business, who is on the crew and what the company stands for.</p><p>A short, honest story builds more trust than a long one.</p></div>
+    <div class="card"><h3>Credentials</h3><ul class="ticks"><li>Licensed master plumber (sample)</li><li>Licensed master electrician (sample)</li><li>Fully insured (sample)</li><li>Background-checked technicians (sample)</li></ul></div>
+  </div></div></section></div>
+
+<div class="page" id="p-service-area"><div class="page-hero"><div class="wrap"><h1>Service Area</h1><p>Wayne, Oakland and Macomb counties.</p></div></div>
+  <section class="band"><div class="wrap"><div class="mapslot"></div><div class="grid g4" id="cities" style="margin-top:22px"></div><p class="note" style="margin-top:16px">Don't see your city? Call us. We often cover nearby areas.</p></div></section></div>
+
+<div class="page" id="p-reviews"><div class="page-hero"><div class="wrap"><h1>Reviews</h1><p>Sample reviews from made-up customers. A real site shows your real Google reviews here.</p></div></div>
+  <section class="band"><div class="wrap"><div class="grid g3">
+    <div class="card review"><div class="stars">★★★★★</div><p>Showed up on time, fixed the leak under the sink and cleaned up after. Price matched the quote.</p><div class="who">Dana R., Dearborn <span class="pill tag">Plumbing</span></div></div>
+    <div class="card review"><div class="stars">★★★★★</div><p>Replaced our old panel in one day. Explained everything and handled the permit.</p><div class="who">Marcus T., Royal Oak <span class="pill tag">Electrical</span></div></div>
+    <div class="card review"><div class="stars">★★★★★</div><p>Water heater died on a Sunday. They had a new one in by dinner.</p><div class="who">Priya K., Troy <span class="pill tag">Plumbing</span></div></div>
+  </div>
+  <div class="gate" data-min="2" data-badge="Added in Get Customers" style="margin-top:22px"><div class="card"><h3>Review requests on autopilot <span class="newbadge">New in this plan</span></h3><p>After each job the customer gets a text with a one-tap link to leave a Google review. More reviews help you show up higher when people search.</p><button class="btn sm" data-toast="Demo only: in the real plan this text goes out automatically after each completed job.">See a sample request</button></div></div>
+  </div></section></div>
+
+<div class="page" id="p-contact"><div class="page-hero"><div class="wrap"><h1>Contact &amp; Schedule</h1><p>Pick a service, a day and a time. This is a demo, so nothing is actually booked.</p></div></div>
+  <section class="band"><div class="wrap"><div class="grid g2" style="align-items:start">
+    <div class="card"><h3>Book a visit</h3>
+      <form id="bookForm" novalidate>
+        <label for="bkService">Service</label>
+        <select id="bkService"><option>Leak or repair</option><option>Water heater</option><option>Drain cleaning</option><option>Panel or wiring</option><option>Outlets and lighting</option><option>Safety inspection</option></select>
+        <label for="bkDate">Day</label><input type="date" id="bkDate">
+        <label id="bkTimeLbl">Time</label><div class="slots" id="slots" role="group" aria-labelledby="bkTimeLbl"></div>
+        <label for="bkName">Name</label><input id="bkName" autocomplete="off" placeholder="Sample: Alex Smith">
+        <label for="bkPhone">Phone</label><input id="bkPhone" autocomplete="off" placeholder="Sample: 313-555-0100">
+        <p style="margin-top:14px"><button class="btn" type="submit">Request this time</button></p>
+        <p class="note">Demo only. Nothing you type is saved or sent.</p>
+      </form><div id="bkDone"></div></div>
+    <div>
+      <div class="card"><h3>Call or visit</h3><p><b>313-555-0142</b></p><p>100 Sample Street, Detroit, MI 48226 (sample address)</p><p>Mon to Sat, 7 AM to 7 PM. Emergency service 24 hours.</p></div>
+      <div style="margin-top:16px" class="mapslot"></div>
+      <div class="card gate" data-min="2" data-badge="Added in Get Customers" style="margin-top:16px"><div><h3>Get text offers <span class="newbadge">New in this plan</span></h3><p>Occasional coupons and seasonal reminders. Reply STOP any time.</p>
+        <label for="smsPhone">Mobile number</label><input id="smsPhone" placeholder="Sample: 313-555-0100">
+        <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="smsOk" style="width:auto;margin-top:5px"> I agree to receive text messages from Motor City Plumbing &amp; Electric. Message and data rates may apply.</label>
+        <p style="margin-top:12px"><button class="btn sm" id="smsBtn">Enroll</button></p><div id="smsDone"></div></div></div>
+    </div>
+  </div></div></section></div>
+
+<div class="page" id="p-shop"><div class="page-hero"><div class="wrap"><h1>Shop</h1><p>Sell gift cards, deposits and maintenance products online. Checkout runs in test mode here, so no real card is charged.</p></div></div>
+  <section class="band"><div class="wrap"><div class="grid g4" id="products"></div></div></section></div>
+
+<div class="page" id="p-club"><div class="page-hero"><div class="wrap"><h1>Motor City Care Club</h1><p>A yearly membership that brings steady income and keeps customers close. Renewals and reminders run on their own.</p></div></div>
+  <section class="band"><div class="wrap"><div class="grid g3" id="plans"></div><p class="note" style="margin-top:16px">Sample plans and prices. Your real club is priced to suit your business.</p></div></section></div>
+</main>
+
+<footer><div class="wrap">
+  <div><h3>Motor City Plumbing &amp; Electric</h3><p>Sample site. Not a real business.</p></div>
+  <div><h3>Contact</h3><p>313-555-0142<br>100 Sample Street, Detroit, MI 48226</p></div>
+  <div><h3>Website by TSC</h3><p><a href="https://tscusa.com/">tscusa.com</a><br>Want a site like this for your business?</p><p><button class="btn sm" data-open-checkup>Start my free check-up</button></p></div>
+</div></footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="box"><button class="x" id="mClose" aria-label="Close">×</button><div id="mBody"></div></div></div>
+
+<button class="btn" id="mayaBtn" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat with Maya</button>
+<div id="maya" role="dialog" aria-label="Maya chat">
+  <div class="hd"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="var(--accent)"/><circle cx="17" cy="14" r="6" fill="#fff"/><path d="M6 29a11 9 0 0 1 22 0" fill="#fff"/></svg><div><b>Maya</b><small>24/7 assistant · English or Spanish</small></div><button id="mayaX" aria-label="Close">×</button></div>
+  <div id="mlog" aria-live="polite"></div>
+  <div id="mq"><button class="chip" type="button" data-mq="My water heater is leaking">My water heater is leaking</button><button class="chip" type="button" data-mq="Do you do panel upgrades?">Do you do panel upgrades?</button><button class="chip" type="button" data-mq="¿Hablan español?">¿Hablan español?</button></div>
+  <form id="mform"><input id="min" autocomplete="off" placeholder="Type here / Escriba aquí" aria-label="Message"><button class="btn sm" type="submit">Send</button></form>
+</div>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var body=document.body;
+var TIERS={1:"Get Found: a 7-page website, online booking and the Free Check-up button.",2:"Get Customers: adds coupons, review requests, missed-call text-back, text sign-up and an online shop.",3:"Grow on Autopilot: adds the Care Club membership, automatic follow-up and renewal reminders."};
+var PAGES=["home","plumbing","electrical","about","service-area","reviews","contact","shop","club"];
+var MIN={shop:2,club:3};
+function setTier(t){body.setAttribute("data-tier",t);$$("[data-tier-btn]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-tier-btn")==String(t))});$("#tierinfo").textContent=TIERS[t];var cur=(location.hash||"#home").slice(1);if((MIN[cur]||1)>t){go("home")}}
+function setSkin(s){body.setAttribute("data-skin",s);$$("[data-skin-btn]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-skin-btn")==s)})}
+function show(name){if(PAGES.indexOf(name)<0)name="home";var t=+body.getAttribute("data-tier");if((MIN[name]||1)>t)name="home";$$(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+name)});$$("nav.main a").forEach(function(a){if(a.getAttribute("data-go")===name)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});window.scrollTo(0,0)}
+function go(name){if(location.hash!=="#"+name){location.hash=name}else{show(name)}}
+window.addEventListener("hashchange",function(){show((location.hash||"#home").slice(1))});
+document.addEventListener("click",function(e){
+  var g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.getAttribute("data-go"));return}
+  var tb=e.target.closest("[data-tier-btn]");if(tb){setTier(+tb.getAttribute("data-tier-btn"));return}
+  var sb=e.target.closest("[data-skin-btn]");if(sb){setSkin(sb.getAttribute("data-skin-btn"));return}
+  if(e.target.closest("[data-open-checkup]")){openModal("<h3 id='mTitle'>Free Business Check-up</h3><p>On a customer's real site this button opens the TSC Free Business Check-up. The owner enters a business name and website and gets a plain-language report on how they show up online.</p><p>Run the real one now:</p><p><a class='btn' href='https://tsc-checkup.netlify.app/' target='_blank' rel='noopener'>Run the free check-up</a></p>");return}
+  var c=e.target.closest("[data-coupon]");if(c){c.outerHTML='<div class="ok" style="margin:0">Your code: <b>'+c.getAttribute("data-coupon")+'</b> (sample)</div>';return}
+  var t=e.target.closest("[data-toast]");if(t){openModal("<h3 id='mTitle'>Sample</h3><p>"+t.getAttribute("data-toast")+"</p>");return}
+  var buy=e.target.closest("[data-buy]");if(buy){openCheckout(buy.getAttribute("data-buy"),buy.getAttribute("data-price"),buy.getAttribute("data-sub")==="1");return}
+});
+function openModal(html){$("#mBody").innerHTML=html;$("#modal").classList.add("open")}
+function closeModal(){$("#modal").classList.remove("open")}
+$("#mClose").addEventListener("click",closeModal);
+$("#modal").addEventListener("click",function(e){if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+
+(function(){
+  var s=7,r=function(){s=(s*9301+49297)%233280;return s/233280};
+  var W=1200,H=230,base=H;
+  var out='<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--l1)"/><stop offset="1" stop-color="var(--l1)" stop-opacity=".6"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--l2)"/><stop offset="1" stop-color="var(--l2)" stop-opacity=".75"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--l3)"/><stop offset="1" stop-color="var(--primary2)"/></linearGradient><radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="var(--sun)" stop-opacity=".95"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient></defs>';
+  out+='<circle cx="930" cy="70" r="150" fill="url(#sun)"/>';
+  function layer(fill,minw,maxw,minh,maxh,seed,skip){var x=-20,o='';while(x<W+20){var w=minw+Math.floor(r()*(maxw-minw)),h=minh+Math.floor(r()*(maxh-minh));if(!(skip&&x+w>skip[0]&&x<skip[1])){var top=base-h,t=r();
+    if(t<.3)o+='<path d="M'+x+' '+base+'V'+(top+10)+'Q'+x+' '+top+' '+(x+10)+' '+top+'H'+(x+w-10)+'Q'+(x+w)+' '+top+' '+(x+w)+' '+(top+10)+'V'+base+'Z" fill="'+fill+'"/>';
+    else if(t<.55)o+='<path d="M'+x+' '+base+'V'+top+'H'+(x+w*.18)+'V'+(top-12)+'H'+(x+w*.82)+'V'+top+'H'+(x+w)+'V'+base+'Z" fill="'+fill+'"/>';
+    else if(t<.7)o+='<path d="M'+x+' '+base+'V'+top+'H'+(x+w/2-2)+'L'+(x+w/2)+' '+(top-24)+'L'+(x+w/2+2)+' '+top+'H'+(x+w)+'V'+base+'Z" fill="'+fill+'"/>';
+    else o+='<rect x="'+x+'" y="'+top+'" width="'+w+'" height="'+h+'" rx="2" fill="'+fill+'"/>';}x+=w+2+Math.floor(r()*10)}return o}
+  out+=layer('url(#g1)',40,80,70,130,1);
+  out+=layer('url(#g2)',34,70,60,120,2,[500,720]);
+  var cx=[548,596,644,692],ch=[135,160,175,145],i;
+  out+='<rect x="520" y="'+(base-34)+'" width="200" height="34" rx="4" fill="url(#g3)"/>';
+  for(i=0;i<4;i++){out+='<rect x="'+(cx[i]-20)+'" y="'+(base-ch[i])+'" width="40" height="'+ch[i]+'" rx="20" fill="url(#g3)"/>'}
+  out+='<rect x="620" y="'+(base-206)+'" width="48" height="206" rx="24" fill="url(#g3)"/>';
+  for(i=0;i<4;i++){out+='<rect x="'+(cx[i]-3)+'" y="'+(base-ch[i]+14)+'" width="6" height="'+(ch[i]-40)+'" rx="3" fill="#fff" opacity=".28"/>'}
+  out+='<rect x="641" y="'+(base-206+14)+'" width="6" height="166" rx="3" fill="#fff" opacity=".3"/>';
+  out+=layer('url(#g3)',30,60,40,95,3,[500,720]);
+  out+='<path d="M0 '+(base-6)+'C200 '+(base-14)+' 400 '+(base+2)+' 600 '+(base-6)+'S1000 '+(base-14)+' 1200 '+(base-6)+'V'+base+'H0Z" fill="var(--primary)" opacity=".9"/>';
+  $("#sky").innerHTML=out;
+})();
+
+(function(){
+  var cities=[["Detroit",470,420],["Dearborn",400,455],["Livonia",285,360],["Southfield",400,300],["Troy",500,225],["Royal Oak",470,285],["Warren",545,340],["Sterling Heights",590,275],["Ann Arbor",120,500],["Canton",225,440],["Farmington Hills",335,262],["Clinton Township",650,400]];
+  var pins=cities.map(function(c,i){var end=i===11;return '<g><circle cx="'+c[1]+'" cy="'+c[2]+'" r="9" fill="var(--accent)" stroke="#fff" stroke-width="3"/><text x="'+(end?c[1]-14:c[1]+14)+'" y="'+(c[2]+5)+'" text-anchor="'+(end?'end':'start')+'" font-size="15" font-weight="700" fill="var(--primary)" stroke="#fff" stroke-width="4" paint-order="stroke">'+c[0]+'</text></g>'}).join("");
+  var map='<div class="mapcard" role="img" aria-label="Sample map of the Detroit area service region"><svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="760" height="560" fill="var(--tint)"/><path d="M0 0H760V70C690 95 640 60 560 90C480 120 430 100 380 130C300 170 250 120 170 150C100 175 50 150 0 170Z" fill="var(--l2)" opacity=".55"/><path d="M150 450C300 470 380 500 470 480C560 460 620 470 760 440V560H150Z" fill="var(--l1)" opacity=".5"/><path d="M590 430C640 410 700 410 760 395" stroke="var(--l2)" stroke-width="22" fill="none" stroke-linecap="round" opacity=".7"/><path d="M300 520C380 505 440 470 500 440C530 425 560 428 600 432" stroke="var(--l3)" stroke-width="14" fill="none" stroke-linecap="round" opacity=".45"/><g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"><path d="M0 330H760"/><path d="M0 230H760" stroke-width="4"/><path d="M180 560L420 0"/><path d="M430 560L520 0" stroke-width="4"/></g><text x="30" y="40" font-size="14" font-weight="700" fill="var(--primary)" opacity=".7">OAKLAND COUNTY</text><text x="560" y="520" font-size="14" font-weight="700" fill="var(--primary)" opacity=".7">WAYNE COUNTY</text>'+pins+'</svg><div class="maplabel">Sample service area. A real site shows your own live Google map here.</div></div>';
+  $$(".mapslot").forEach(function(el){el.innerHTML=map});
+  $("#cities").innerHTML=cities.map(function(c){return '<div class="card" style="padding:14px 18px"><b>'+c[0]+'</b></div>'}).join("");
+})();
+
+(function(){
+  var d=$("#bkDate"),today=new Date(),iso=function(x){return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)};
+  d.min=iso(today);var n=new Date(today.getTime()+86400000);d.value=iso(n);
+  var times=["8:00 AM","10:00 AM","12:00 PM","2:00 PM","4:00 PM","6:00 PM"],chosen="";
+  function draw(){$("#slots").innerHTML=times.map(function(t,i){var off=(i===1||i===4);return '<button type="button" class="slot" data-t="'+t+'" aria-pressed="'+(chosen===t)+'"'+(off?' disabled':'')+'>'+t+'</button>'}).join("")}
+  draw();
+  $("#slots").addEventListener("click",function(e){var b=e.target.closest(".slot");if(!b||b.disabled)return;chosen=b.getAttribute("data-t");draw()});
+  $("#bookForm").addEventListener("submit",function(e){e.preventDefault();
+    if(!chosen){$("#bkDone").innerHTML='<div class="ok" style="background:#fff4e5;border-color:#f3cf9b;color:#7a4300">Pick a time first.</div>';return}
+    var dt=new Date(d.value+"T12:00:00");
+    $("#bkDone").innerHTML='<div class="ok"><b>Demo confirmation.</b> '+$("#bkService").value+' on '+dt.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+' at '+chosen+'. On a real site this sends the owner an instant alert and the customer a confirmation text.</div>'});
+  $("#smsBtn").addEventListener("click",function(){$("#smsDone").innerHTML=$("#smsOk").checked?'<div class="ok">Demo only: you would now get a welcome text. Nothing was saved.</div>':'<div class="ok" style="background:#fff4e5;border-color:#f3cf9b;color:#7a4300">Check the consent box to enroll.</div>'});
+})();
+
+(function(){
+  var items=[["Drain Care Kit","$24","Enzyme cleaner, hair catcher and a how-to card.",24],["Service Call Deposit","$49","Reserve a visit. Credited to your final bill.",49],["Gift Card","$100","A Motor City gift card for any service.",100],["Whole-Home Safety Check","$89","Plumbing and electrical safety walkthrough.",89]];
+  $("#products").innerHTML=items.map(function(i){return '<div class="card"><h3>'+i[0]+'</h3><p>'+i[2]+'</p><div class="price">'+i[1]+'</div><p style="margin-top:10px"><button class="btn sm" data-buy="'+i[0]+'" data-price="'+i[3]+'">Buy now</button></p></div>'}).join("");
+  var plans=[["Essential","9","Per month, billed monthly",["Annual plumbing check","Annual electrical safety check","10% off repairs"]],["Plus","19","Per month, billed monthly",["Everything in Essential","Priority same-day scheduling","15% off repairs","No trip charge"]],["Family","29","Per month, billed monthly",["Everything in Plus","Two homes covered","20% off repairs","Water heater flush each year"]]];
+  $("#plans").innerHTML=plans.map(function(p,k){return '<div class="card"'+(k===1?' style="border:2px solid var(--accent)"':'')+'><h3>'+p[0]+'</h3><div class="price">$'+p[1]+' <small>'+p[2]+'</small></div><ul class="ticks">'+p[3].map(function(f){return '<li>'+f+'</li>'}).join("")+'</ul><p style="margin-top:14px"><button class="btn sm" data-buy="Care Club '+p[0]+'" data-price="'+p[1]+'" data-sub="1">Join the club</button></p></div>'}).join("");
+})();
+
+function openCheckout(name,price,sub){
+  openModal("<h3 id='mTitle'>Test checkout</h3><p><b>"+name+"</b><br>$"+price+(sub?" per month":"")+"</p><div class='ok' style='margin:8px 0 0;background:#eef3ff;border-color:#c6d4ff;color:#1b3a8a'>Test mode. Use card <b>4242 4242 4242 4242</b>, any future date, any 3 digits. No money moves.</div><form id='payForm' novalidate><label for='cn'>Name on card</label><input id='cn' placeholder='Sample Customer'><label for='cc'>Card number</label><input id='cc' inputmode='numeric' value='4242 4242 4242 4242'><div style='display:flex;gap:10px'><div style='flex:1'><label for='ce'>Expires</label><input id='ce' value='12 / 30'></div><div style='flex:1'><label for='cv'>CVC</label><input id='cv' value='123'></div></div><p style='margin-top:16px'><button class='btn' type='submit' style='width:100%'>Pay $"+price+" (test)</button></p><p class='note'>Real sites use Stripe's checkout. Card details never touch the business's own site.</p></form>");
+  $("#payForm").addEventListener("submit",function(e){e.preventDefault();
+    var okc=$("#cc").value.replace(/\s/g,"")==="4242424242424242";
+    $("#mBody").innerHTML=okc?"<h3 id='mTitle'>Test payment approved</h3><div class='ok'>"+(sub?"Welcome to the Care Club (sample). In the real plan, renewals, reminders and receipts go out automatically.":"Thank you (sample). In the real plan the owner gets an instant alert and the customer gets a receipt.")+" No money moved.</div><p style='margin-top:14px'><button class='btn' id='mDone'>Close</button></p>":"<h3 id='mTitle'>Test payment declined</h3><div class='ok' style='background:#fdecec;border-color:#f3b8b8;color:#7a1414'>That is not the test card. Close this and use 4242 4242 4242 4242.</div><p style='margin-top:14px'><button class='btn' id='mDone'>Close</button></p>";
+    $("#mDone").addEventListener("click",closeModal)});
+}
+setTier(1);setSkin("navy");show((location.hash||"#home").slice(1));
+})();
+</script>
+<script>
+{
+const q=s=>document.querySelector(s),log=q("#mlog"),msgs=[];let busy=false;
+const API="https://tsc-checkup.netlify.app/api/maya";
+function add(c,t){const d=document.createElement("div");d.className="mb "+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function canned(m){const s=m.toLowerCase();
+ if(/gas|spark|smoke|burn|flood|fuego|chispa/.test(s))return "Safety first: if you smell gas, leave the house and call the gas company or 911. For sparks or burning, turn off the breaker if it's safe. Then call our 24-hour line, 313-555-0142.";
+ if(/espa[nñ]ol|hablan|necesito|ayuda|hola/.test(s))return "¡Sí! Hablamos español. ¿En qué le podemos ayudar? Puede llamar al 313-555-0142.";
+ if(/heater|leak|drain|clog|pipe|toilet/.test(s))return "We can help with that. Call before noon for a same-day visit in most areas. What's your name, phone and address?";
+ if(/panel|outlet|wiring|breaker|light|ev|charger/.test(s))return "Yes, our licensed electricians handle that, and we take care of the permit. Want me to set up a visit?";
+ if(/price|cost|how much/.test(s))return "Every job is different. You see and approve the price before any work begins. Want me to book a visit?";
+ return "Thanks! The office will call you back shortly. You can also call 313-555-0142."}
+async function ask(m){m=(m||"").trim();if(!m||busy)return;add("mo",m);busy=true;const d=add("mi","…");
+ try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({site:"motorcity",messages:msgs.concat([{role:"user",content:m}])})});const j=await r.json();if(j.reply){d.textContent=j.reply;msgs.push({role:"user",content:m},{role:"assistant",content:j.reply});busy=false;return}}catch(e){}
+ const t=canned(m);d.textContent=t;msgs.push({role:"user",content:m},{role:"assistant",content:t});busy=false}
+q("#mq").addEventListener("click",e=>{const b=e.target.closest("[data-mq]");if(b)ask(b.getAttribute("data-mq"))});
+q("#mform").addEventListener("submit",e=>{e.preventDefault();ask(q("#min").value);q("#min").value=""});
+q("#mayaBtn").addEventListener("click",()=>{const o=q("#maya").classList.toggle("open");q("#mayaBtn").setAttribute("aria-expanded",o);if(o){if(!log.children.length)add("mi","Hi! I'm Maya from Motor City Plumbing & Electric. How can I help? También hablo español.");q("#min").focus()}});
+q("#mayaX").addEventListener("click",()=>{q("#maya").classList.remove("open");q("#mayaBtn").setAttribute("aria-expanded","false")});
+}
+</script>
+</body>
+</html>
