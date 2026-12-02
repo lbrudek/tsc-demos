@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSC Live Demos</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, steady, for busy trades owners.
+   IDEA: a contractor's showroom wall: try every tool before you buy.
+   PICTURE: three large demo cards, each a working site.
+   COLOUR and TYPE: charcoal and TSC yellow with amber, matching tscusa.com; Outfit + Source Sans 3.
+   LAYOUT: header, demo cards, plans with prices, footer. */
+:root{--ink:#1E2124;--y:#FFC20E;--a:#B45309;--bg:#fff;--soft:#f6f5f2;--mut:#5b6066;--line:#e6e3dc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:Outfit,"Segoe UI",sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(2rem,4.6vw,3.2rem)}h2{font-size:clamp(1.5rem,3vw,2.1rem)}h3{font-size:1.2rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:#fff}
+header .wrap{padding:34px 18px 40px}
+header p{color:#d8d6d0;max-width:640px;font-size:1.12rem;margin:12px 0 0}
+.tag{display:inline-block;background:var(--y);color:var(--ink);font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+section{padding:clamp(30px,5vw,54px) 0}
+section.alt{background:var(--soft);border-block:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.card p{color:var(--mut);margin:0}
+.btn{display:inline-block;margin-top:auto;background:var(--y);color:var(--ink);font-weight:700;padding:12px 20px;border-radius:999px;text-decoration:none;text-align:center;min-height:46px}
+.btn.dark{background:var(--ink);color:#fff}
+.price{font-family:Outfit,sans-serif;font-size:2rem;font-weight:800}
+.price small{font-size:1rem;color:var(--mut);font-weight:400}
+.was{color:var(--mut);text-decoration:line-through;font-size:15px}
+ul{margin:6px 0 0;padding-left:20px;color:var(--ink)}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+footer{background:var(--ink);color:#d8d6d0;font-size:15px}footer .wrap{padding:28px 18px}footer a{color:var(--y)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="tag">Technology Services Corporation</span>
+  <h1>Try it before you buy it.</h1>
+  <p>Every tool we sell works here. Click through a sample website, chat with the assistant, book a test visit and run a free check-up on your own business.</p>
+</div></header>
+
+<section><div class="wrap">
+  <h2 style="margin-bottom:18px">Live demos</h2>
+  <div class="grid">
+    <div class="card"><h3>Free Business Check-up</h3><p>Type in your business name and website. In about 15 seconds you get a score and the top fixes, in plain English.</p><a class="btn dark" href="https://tsc-checkup.netlify.app/">Run my free check-up</a></div>
+    <div class="card"><h3>Motor City Plumbing &amp; Electric</h3><p>Sample site for a plumbing and electrical company. Switch between the three plans, book a visit, chat with Maya and try a test checkout.</p><a class="btn" href="motorcity/">Open the sample</a></div>
+    <div class="card"><h3>Construcciones Reyes &amp; Hijos</h3><p>Sample site in Spanish for a construction and landscaping crew, with English one tap away. Spanish audio, Maya in both languages and photo upload for estimates.</p><a class="btn" href="reyes/">Abrir la muestra</a></div>
+  </div>
+  <p class="note">Both sample businesses are made up. Nothing on the samples books, sends or charges anything real.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2 style="margin-bottom:6px">Plans</h2>
+  <p style="color:var(--mut);margin:0 0 18px">Every plan: 30 days free, no setup fee, no contract. Launch price guaranteed for 90 days after the free month.</p>
+  <div class="grid">
+    <div class="card"><h3>The Service Crew</h3><div class="price">$19.99 <small>/ month</small></div><div class="was">Regular $39</div><ul><li>Missed calls get a text back in seconds</li><li>Job details sent to your phone</li><li>English and Spanish</li></ul></div>
+    <div class="card"><h3>Get Found</h3><div class="price">$75 <small>/ month</small></div><div class="was">Regular $149</div><ul><li>Website with online booking</li><li>24/7 chat assistant</li><li>Google Business Profile setup</li></ul></div>
+    <div class="card"><h3>Get Customers</h3><div class="price">$149 <small>/ month</small></div><div class="was">Regular $297</div><ul><li>Everything in Get Found</li><li>Automatic follow-up and review requests</li><li>Social media posts and a monthly report</li></ul></div>
+    <div class="card"><h3>Grow on Autopilot</h3><div class="price">$299 <small>/ month + ad spend</small></div><div class="was">Regular $597</div><ul><li>Everything in Get Customers</li><li>Google and Facebook ads management</li><li>Booking, invoices and reminders on autopilot</li></ul></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Technology Services Corporation · Michigan-based · <a href="https://tscusa.com/">tscusa.com</a></div></footer>
+</body>
+</html>
